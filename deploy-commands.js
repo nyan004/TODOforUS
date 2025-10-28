@@ -1,10 +1,8 @@
-
 const { REST, Routes } = require('discord.js');
 const dotenv = require('dotenv');
 
 dotenv.config();
 
-// [수정] /status, /giveup 명령어 추가
 const commands = [
     {
         name: 'todo',
@@ -20,7 +18,7 @@ const commands = [
                 name: '시간',
                 type: 3, // String
                 description: '완료할 시간 (예: 1h 30m, 50m, 2h)',
-                required: false, // 선택 옵션
+                required: false,
             },
         ],
     },
@@ -31,6 +29,30 @@ const commands = [
     {
         name: 'giveup',
         description: '현재 진행 중인 할 일을 포기합니다.',
+    },
+    {
+        name: 'advice',
+        description: '선택한 캐릭터에게 고민을 말하고 조언을 구합니다.',
+        options: [
+            {
+                name: '캐릭터',
+                type: 3, // String
+                description: '조언을 구할 캐릭터를 선택하세요.',
+                required: true,
+                choices: [
+                    { name: '에스텔 브라이트', value: 'estelle_bright' },
+                    { name: '게오르그 와이스만', value: 'georg_weissmann' },
+                    { name: '린 슈바르처', value: 'rean_schwarzer' },
+                    { name: '우타네 우타', value: 'utane_uta_defoko' }
+                ]
+            },
+            {
+                name: 'content', // [수정] '고민내용' -> 'content' (영문)
+                type: 3, // String
+                description: '캐릭터에게 말할 고민을 입력하세요.',
+                required: true,
+            }
+        ]
     }
 ];
 
